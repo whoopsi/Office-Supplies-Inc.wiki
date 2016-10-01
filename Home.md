@@ -1,4 +1,32 @@
-Welcome to the Office-Supplies-Inc wiki!
+# Welcome to the Office-Supplies-Inc wiki!
+
+## Entity Definition:
+
+Customer:  People who buy the products of Office Supplies Inc. (OSI).
+Order:  Every time customer buys products, the order is generated. Items are included in orders.
+Item:  products for sale.
+Sales_rep: Sales representative represent Office Supplies Inc. (OSI) to sell products to customer and they take orders.
+Employee: People who work for Office Supplies Inc. (OSI).
+Driver: They drive trucks to deliver products.
+Truck: They are used for delivery.
+
+# Relational Schema
+Customer(CUS_NUM,cus_name,cus_phone,billing_street,billing_city,billing_state,billing_zip,contact_ lname,contact_fname,contact_contact_phone)
+
+Orders(ORDER_NUM,cus_num,vehicle_num,em_id,shipping¬¬¬¬_street,shipping_city,shipping¬_state, shipping¬_zip,order_date, shipping_date, delivery_date)
+
+Item( ITEM_CODE,unit_price,description,in_stock_quantity)
+
+Line(ITEM_CODE,ORDER_NUM,line_quantity,line_price)
+
+Employee(EM_ID,ssn,em_lname,em_fname,salary, em_phone,em_street,em_city,em_state,em_zip)
+Driver(EM_ID,vehicle_num,driver_license_num, driver_license _expire_date)
+
+Sales Rep(EM_ID,commission)
+
+Truck(VEHICLE_NUM, truck_license_num,truck_license_expire_date,inspection_date)
+
+CODE for Creating Table
 //Customer(CREATED,INSERTED)
 CREATE TABLE CUSTOMER(
 CUS_NUM CHAR(5) PRIMARY KEY, 
@@ -83,5 +111,9 @@ EM_ID CHAR(10) NOT NULL,
 COMMISSION NUMBER(10,2) NOT NULL,
 PRIMARY KEY (EM_ID),
 FOREIGN KEY (EM_ID)REFEREMCES EMPLOYEE(EM_ID));
+
+
+
+
 
 
